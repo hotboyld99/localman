@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262d3d"/>
+      <stop offset="1" stop-color="#11141b"/>
+    </linearGradient>
+    <linearGradient id="req" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fb0ff"/>
+      <stop offset="1" stop-color="#4f8cff"/>
+    </linearGradient>
+    <linearGradient id="res" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#5ee0a8"/>
+      <stop offset="1" stop-color="#22c487"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#4f8cff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- macOS grid: 824px body inside a 1024px canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#glow)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+  <!-- request: out over the top -->
+  <path d="M 316.4 470.4 A 200 200 0 0 1 660.6 378.2" fill="none" stroke="url(#req)" stroke-width="74" stroke-linecap="round"/>
+  <path d="M 712.8 436.1 L 587.9 414.0 L 703.9 309.6 Z" fill="#4f8cff" stroke="#4f8cff" stroke-width="18" stroke-linejoin="round"/>
+  <!-- response: back along the bottom -->
+  <path d="M 707.6 553.6 A 200 200 0 0 1 363.4 645.8" fill="none" stroke="url(#res)" stroke-width="74" stroke-linecap="round"/>
+  <path d="M 311.2 587.9 L 436.1 610.0 L 320.1 714.4 Z" fill="#22c487" stroke="#22c487" stroke-width="18" stroke-linejoin="round"/>
+  <!-- the API payload: { } -->
+  <g fill="none" stroke="#eef2f8" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" transform="translate(512 512) scale(0.8) translate(-512 -512)">
+    <path d="M 478 424 C 446 424 440 438 440 466 L 440 488 C 440 503 432 512 414 512 C 432 512 440 521 440 536 L 440 558 C 440 586 446 600 478 600"/>
+    <path d="M 546 424 C 578 424 584 438 584 466 L 584 488 C 584 503 592 512 610 512 C 592 512 584 521 584 536 L 584 558 C 584 586 578 600 546 600"/>
+  </g>
+</svg>

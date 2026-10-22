@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Forms",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload avatar",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/avatar",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "John",
+              "type": "text"
+            },
+            {
+              "key": "avatar",
+              "src": "/Users/user/avatar.png",
+              "type": "file"
+            },
+            {
+              "key": "skip",
+              "value": "x",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "docs",
+              "src": [
+                "/a.pdf",
+                "/b.pdf"
+              ],
+              "type": "file"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login form",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "value": "123456"
+            },
+            {
+              "key": "remember",
+              "value": "1",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upload binary",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/blob",
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "/tmp/data.bin"
+          }
+        }
+      }
+    }
+  ]
+}

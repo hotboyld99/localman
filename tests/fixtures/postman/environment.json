@@ -1,0 +1,23 @@
+{
+  "id": "env-1",
+  "name": "Development",
+  "_postman_variable_scope": "environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://api.dev.com",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "abc123",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "off",
+      "value": "x",
+      "enabled": false
+    }
+  ]
+}

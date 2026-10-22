@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Scripts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.environment.set(\"ts\", Date.now().toString());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Folder",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"folder\", () => {});"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "With tests",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "console.log('pre');",
+                  "pm.variables.set('a', 1);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/x"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+release/
+coverage/
+*.db
+*.db-*
+.DS_Store
+test-results/
+playwright-report/
+coverage/

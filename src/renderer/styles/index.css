@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Semantic color tokens. Dark is the default; light applies via system preference or data-theme. */
+:root {
+  --bg: #16181d;
+  --panel: #1c1f26;
+  --elevated: #232730;
+  --border: #2c313c;
+  --text: #d7dae0;
+  --muted: #8b93a3;
+  --accent: #4f8cff;
+  --accent-fg: #ffffff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --elevated: #f0f2f5;
+    --border: #dfe2e8;
+    --text: #1f2329;
+    --muted: #646c7a;
+    --accent: #2f6fe4;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --elevated: #f0f2f5;
+  --border: #dfe2e8;
+  --text: #1f2329;
+  --muted: #646c7a;
+  --accent: #2f6fe4;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  /* 13px at the default 16px root; Settings → Font Size scales the root. */
+  font-size: 0.8125rem;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* One focus ring for keyboard users, in the accent colour instead of the platform default. */
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}

@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Nested",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "description": {
+        "content": "Authentication endpoints",
+        "type": "text/markdown"
+      },
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Tokens",
+          "item": [
+            {
+              "name": "Refresh",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/token/refresh"
+              }
+            },
+            {
+              "name": "Deep",
+              "item": [
+                {
+                  "name": "Revoke",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/token"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empty folder",
+      "item": []
+    },
+    {
+      "name": "Health",
+      "request": "{{base_url}}/health"
+    }
+  ]
+}

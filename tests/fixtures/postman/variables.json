@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Variables API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.example.com",
+      "type": "string"
+    },
+    {
+      "key": "version",
+      "value": "v1"
+    },
+    {
+      "key": "secret_key",
+      "value": "s3cr3t",
+      "type": "secret"
+    },
+    {
+      "key": "old",
+      "value": "x",
+      "disabled": true
+    },
+    {
+      "key": "count",
+      "value": 42
+    },
+    {
+      "key": "",
+      "value": "no key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Versioned",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/{{version}}/items"
+      }
+    }
+  ]
+}
