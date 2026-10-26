@@ -10,6 +10,9 @@
   --muted: #8b93a3;
   --accent: #4f8cff;
   --accent-fg: #ffffff;
+  /* Settings → Font family overrides these inline on <html>. */
+  --ui-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --code-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
@@ -46,8 +49,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: var(--ui-font);
+  --font-mono: var(--code-font);
 }
 
 html,
@@ -71,4 +74,16 @@ body {
 :focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: -1px;
+}
+
+/* Monaco renders its context menu in a shadow root outside .monaco-editor, where its theme variables
+   are not defined (the menu came out transparent). Variables inherit through the host, so map them to ours. */
+.shadow-root-host {
+  --vscode-menu-background: var(--elevated);
+  --vscode-menu-foreground: var(--text);
+  --vscode-menu-border: var(--border);
+  --vscode-menu-separatorBackground: var(--border);
+  --vscode-list-hoverBackground: color-mix(in srgb, var(--accent) 20%, transparent);
+  --vscode-list-hoverForeground: var(--text);
+  --vscode-widget-shadow: rgb(0 0 0 / 0.35);
 }

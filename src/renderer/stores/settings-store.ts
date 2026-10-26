@@ -8,13 +8,18 @@ interface SettingsState {
   update(patch: Partial<AppSettings>): Promise<void>;
 }
 
-/** Theme and font size are applied to <html>; everything else is read where it is used. */
+/** Theme and fonts are applied to <html>; everything else is read where it is used. */
 export function applyAppearance(s: AppSettings): void {
   const root = document.documentElement;
   if (s.theme === 'system') delete root.dataset['theme'];
   else root.dataset['theme'] = s.theme;
   // UI sizes are rem-based and the base text is 13px at the default size.
   root.style.fontSize = `${(s.fontSize / 13) * 100}%`;
+  // Empty = fall back to the stacks in index.css.
+  for (const [prop, value] of [['--ui-font', s.fontFamily], ['--code-font', s.codeFontFamily]] as const) {
+    if (value) root.style.setProperty(prop, value);
+    else root.style.removeProperty(prop);
+  }
 }
 
 export const useSettings = create<SettingsState>((set, get) => ({

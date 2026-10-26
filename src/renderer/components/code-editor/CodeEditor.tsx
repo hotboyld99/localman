@@ -13,7 +13,7 @@ export interface CodeEditorProps {
 }
 
 export default function CodeEditor({ value, language, onChange, readOnly, onMount, ariaLabel }: CodeEditorProps) {
-  const { theme, fontSize } = useSettings((s) => s.settings);
+  const { theme, fontSize, codeFontFamily } = useSettings((s) => s.settings);
   const dark = useSystemAwareDark(theme);
   return (
     <Editor
@@ -27,6 +27,8 @@ export default function CodeEditor({ value, language, onChange, readOnly, onMoun
         ariaLabel,
         minimap: { enabled: false },
         fontSize,
+        // Monaco can't resolve CSS variables; undefined keeps its own default.
+        fontFamily: codeFontFamily || undefined,
         scrollBeyondLastLine: false,
         automaticLayout: true,
         tabSize: 2,

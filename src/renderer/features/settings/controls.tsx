@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
 export function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -50,5 +50,33 @@ export function Choice<T extends string | number | null>({
         </option>
       ))}
     </select>
+  );
+}
+
+/** Free-text font-family with suggestions (native datalist); commits on blur or Enter, empty = default. */
+export function FontInput({ label, value, suggestions, onChange }: { label: string; value: string; suggestions: string[]; onChange(v: string): void }) {
+  const [draft, setDraft] = useState(value);
+  const id = useId();
+  const commit = () => draft.trim() !== value && onChange(draft.trim());
+  return (
+    <>
+      <input
+        aria-label={label}
+        list={id}
+        value={draft}
+        placeholder="Default"
+        spellCheck={false}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === 'Enter' && commit()}
+        style={{ fontFamily: draft || undefined }}
+        className="w-56 rounded border border-border bg-bg px-2 py-1 text-xs outline-none select-text focus:border-accent"
+      />
+      <datalist id={id}>
+        {suggestions.map((f) => (
+          <option key={f} value={f} />
+        ))}
+      </datalist>
+    </>
   );
 }

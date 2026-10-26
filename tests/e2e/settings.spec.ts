@@ -33,6 +33,12 @@ test('settings: appearance, request defaults, history limit, backup and restore'
   await expect(win.locator('html')).not.toHaveAttribute('data-theme', /./);
   await dialog.getByLabel('Font size').selectOption('16');
   await expect(win.locator('html')).toHaveAttribute('style', /font-size: 123/);
+  await dialog.getByLabel('Code font').fill('Courier New, monospace');
+  await dialog.getByLabel('Code font').press('Enter');
+  await expect(win.locator('html')).toHaveAttribute('style', /--code-font: Courier New, monospace/);
+  await dialog.getByLabel('Code font').fill('');
+  await dialog.getByLabel('Code font').press('Enter');
+  await expect(win.locator('html')).not.toHaveAttribute('style', /--code-font/);
   await dialog.getByRole('switch', { name: 'Auto save requests' }).click();
   await expect(dialog.getByRole('switch', { name: 'Auto save requests' })).toHaveAttribute('aria-checked', 'false');
 

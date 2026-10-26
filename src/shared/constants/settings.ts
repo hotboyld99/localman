@@ -7,6 +7,10 @@ export interface AppSettings {
   theme: (typeof THEMES)[number];
   /** Base UI/editor font size in px. */
   fontSize: number;
+  /** CSS font-family for the interface; '' = system default. */
+  fontFamily: string;
+  /** CSS font-family for editors and monospace fields; '' = default. */
+  codeFontFamily: string;
   autoSave: boolean;
   requestTimeoutMs: number;
   followRedirects: boolean;
@@ -20,6 +24,8 @@ export interface AppSettings {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   fontSize: 13,
+  fontFamily: '',
+  codeFontFamily: '',
   autoSave: true,
   requestTimeoutMs: 30_000,
   followRedirects: true,
@@ -31,6 +37,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 const int = (v: unknown, min: number, max: number): number | undefined =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : undefined;
+/** A font-family list such as `Inter, sans-serif`; rejects anything that could end the CSS declaration. */
+const font = (v: unknown) => (typeof v === 'string' && v.length <= 200 && !/[;{}<>\\]/.test(v) ? v.trim() : undefined);
 const bool = (v: unknown) => (typeof v === 'boolean' ? v : undefined);
 const oneOf = <T>(list: readonly T[], v: unknown): T | undefined => (list.includes(v as T) ? (v as T) : undefined);
 
@@ -40,6 +48,8 @@ export function sanitizeSettings(patch: unknown): Partial<AppSettings> {
   const out: Partial<AppSettings> = {
     theme: oneOf(THEMES, p['theme']),
     fontSize: int(p['fontSize'], 10, 20),
+    fontFamily: font(p['fontFamily']),
+    codeFontFamily: font(p['codeFontFamily']),
     autoSave: bool(p['autoSave']),
     requestTimeoutMs: int(p['requestTimeoutMs'], 1000, 600_000),
     followRedirects: bool(p['followRedirects']),

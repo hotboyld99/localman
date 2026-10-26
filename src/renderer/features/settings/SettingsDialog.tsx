@@ -7,8 +7,12 @@ import { Button, Modal } from '../../components/Modal';
 import { useHistory } from '../../stores/history-store';
 import { useSettings } from '../../stores/settings-store';
 import { showError } from '../../stores/toast-store';
-import { Choice, Row, Toggle } from './controls';
+import { Choice, FontInput, Row, Toggle } from './controls';
 import { DataSection } from './DataSection';
+
+// Suggestions only; any installed font (or CSS stack) can be typed.
+const UI_FONTS = ['system-ui', 'Inter', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Arial', 'Ubuntu', 'Noto Sans'];
+const CODE_FONTS = ['ui-monospace', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Cascadia Code', 'Source Code Pro', 'Courier New'];
 
 const SECTIONS = ['General', 'Requests', 'History', 'Data', 'Privacy', 'Shortcuts', 'About'] as const;
 type Section = (typeof SECTIONS)[number];
@@ -74,6 +78,12 @@ function General() {
           options={[11, 12, 13, 14, 15, 16, 18].map((n) => ({ value: n, label: `${n}px` }))}
           onChange={(fontSize) => void update({ fontSize })}
         />
+      </Row>
+      <Row label="Font family" hint="Pick or type a CSS font list, e.g. Inter, sans-serif. Empty = default">
+        <FontInput label="Font family" value={settings.fontFamily} suggestions={UI_FONTS} onChange={(fontFamily) => void update({ fontFamily })} />
+      </Row>
+      <Row label="Code font" hint="Editors, URL bar and other monospace fields">
+        <FontInput label="Code font" value={settings.codeFontFamily} suggestions={CODE_FONTS} onChange={(codeFontFamily) => void update({ codeFontFamily })} />
       </Row>
       <Row label="Auto save requests" hint="Saves edits to saved requests 500 ms after you stop typing">
         <Toggle label="Auto save requests" checked={settings.autoSave} onChange={(autoSave) => void update({ autoSave })} />
