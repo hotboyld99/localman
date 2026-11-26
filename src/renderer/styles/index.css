@@ -87,3 +87,11 @@ body {
   --vscode-list-hoverForeground: var(--text);
   --vscode-widget-shadow: rgb(0 0 0 / 0.35);
 }
+
+/* Header doubles as the window drag region when the native title bar is hidden (macOS). */
+.titlebar {
+  -webkit-app-region: drag;
+}
+.titlebar :is(button, select, input) {
+  -webkit-app-region: no-drag;
+}

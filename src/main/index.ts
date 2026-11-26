@@ -35,6 +35,8 @@ function createWindow(): void {
     show: false,
     backgroundColor: '#16181d',
     title: 'Localman',
+    // macOS: no native title bar; the app header is the drag region (see .titlebar in index.css).
+    ...(process.platform === 'darwin' && { titleBarStyle: 'hiddenInset' as const }),
     webPreferences: {
       preload: join(__dirname, '../preload/index.cjs'),
       contextIsolation: true,

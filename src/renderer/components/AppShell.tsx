@@ -17,7 +17,7 @@ import { useWorkspace } from '../stores/workspace-store';
 import { Sidebar } from './Sidebar';
 import { StatusBar } from './StatusBar';
 import { Toasts } from './Toasts';
-import { shortcut } from '../app/platform';
+import { isMac, shortcut } from '../app/platform';
 
 export function AppShell() {
   const { sidebarWidth, sidebarSection, set } = useUi();
@@ -27,7 +27,7 @@ export function AppShell() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex h-10 shrink-0 items-center gap-1 border-b border-border bg-panel px-3">
+      <header className={`titlebar flex h-10 shrink-0 items-center gap-1 border-b border-border bg-panel px-3 ${isMac ? 'pl-20' : ''}`}>
         <span className="mr-3 font-semibold tracking-tight">Localman</span>
         <ToolbarButton onClick={() => newTab()} title={`New Request (${shortcut('N')})`}>
           New Request

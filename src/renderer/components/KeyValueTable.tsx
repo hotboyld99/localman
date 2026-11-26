@@ -143,14 +143,18 @@ export function KeyValueTable<T extends KvRow>(props: Props<T>) {
         <tr className="border-t border-b border-border">
           <td />
           <td className="border-l border-border">
-            <input
-              aria-label={`New ${label} key`}
-              placeholder="Key"
-              className={cell}
-              value=""
-              list={keySuggestions ? `${listId}-keys` : undefined}
-              onChange={(e) => add({ key: e.target.value } as Partial<T>, 'key')}
-            />
+            <div className="flex items-center">
+              <input
+                aria-label={`New ${label} key`}
+                placeholder="Key"
+                className={cell}
+                value=""
+                list={keySuggestions ? `${listId}-keys` : undefined}
+                onChange={(e) => add({ key: e.target.value } as Partial<T>, 'key')}
+              />
+              {/* eslint-disable-next-line react-hooks/refs -- add() runs only from the extra's event handlers */}
+              {props.renderKeyExtra?.(newRow({}), (p) => add(p, 'key'))}
+            </div>
           </td>
           <td className="border-l border-border">
             <input
